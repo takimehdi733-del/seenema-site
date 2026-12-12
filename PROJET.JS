@@ -916,19 +916,21 @@ function App() {
   }, [popular, allMovies]);
   const heroMovie = heroSlides[heroIndex] || heroSlides[0];
 
-  // Auto-rotate hero (pause when searching or modal open)
-  useEffect(() => {
-    if (query || selectedMovie || heroSlides.length === 0) return;
-    const t = setInterval(() => {
-      setHeroIndex(i => (i + 1) % heroSlides.length);
-    }, 6000);
-    return () => clearInterval(t);
-  }, [query, selectedMovie, heroSlides.length]);
+  // No auto-rotate loop: hero shows a random pick on load.
 
   useEffect(() => {
-    // keep index in range when data loads
-    if (heroIndex >= heroSlides.length) setHeroIndex(0);
+    // keep index in range when data loads; pick random start
+    if (heroSlides.length === 0) return;
+    if (heroIndex >= heroSlides.length) {
+      setHeroIndex(Math.floor(Math.random() * heroSlides.length));
+    }
   }, [heroSlides.length, heroIndex]);
+
+  useEffect(() => {
+    if (heroSlides.length > 0) {
+      setHeroIndex(Math.floor(Math.random() * heroSlides.length));
+    }
+  }, [heroSlides.length]);
 
   const browseSource = useMemo(() => (allMovies.length ? allMovies : []), [allMovies]);
 
