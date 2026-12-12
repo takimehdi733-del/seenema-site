@@ -1163,19 +1163,3 @@ ul{ list-style:none; padding:0; margin:0; }
   min-height: 0;
   transform: translate(-50%, -50%) scale(1.02);
 }
-
-/* Play any movie lookup */
-.id-lookup{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top: 6px; }
-.id-lookup-input{
-  flex: 1 1 280px;
-  min-width: 220px;
-  background: rgba(255,255,255,0.06);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: #fff;
-  padding: 14px 16px;
-  border-radius: 10px;
-  font: inherit;
-  outline: none;
-}
-.id-lookup-input:focus{ border-color: rgba(229,9,20,0.7); box-shadow: 0 0 0 3px rgba(229,9,20,0.12); }
-.id-lookup-note{ margin-top: 12px; color: var(--muted); font-size: 0.9rem; line-height: 1.6; max-width: 900px; }

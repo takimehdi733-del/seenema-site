@@ -882,7 +882,6 @@ function App() {
   const [myList, setMyList] = useState(() => loadStoredList(MY_LIST_KEY));
   const [continueWatching, setContinueWatching] = useState(() => loadStoredList(CONTINUE_KEY));
   const [libraryCount, setLibraryCount] = useState(60);
-  const [idLookup, setIdLookup] = useState('');
 
   useEffect(() => {
     let cancelled = false;
@@ -1039,44 +1038,6 @@ function App() {
     setSelectedMovie(null);
     upsertContinueWatching(movie);
     setPlayingMovie(movie);
-  };
-
-  const handlePlayById = async () => {
-    const raw = idLookup.trim();
-    const match = raw.match(/(tt\d{5,10})/i);
-    if (!match) {
-      showNotice('Enter a valid IMDb ID (example: tt0133093)');
-      return;
-    }
-    const imdbId = match[1].toLowerCase();
-    // Try to resolve title metadata, but always allow playback by ID.
-    let movie = null;
-    try {
-      const data = await imdbFetch(`/${encodeURIComponent(imdbId)}`);
-      movie = mapMovie(Array.isArray(data) ? data[0] : (data?.results?.[0] || data));
-    } catch (_) {}
-    if (!movie || !movie.id) {
-      movie = {
-        id: imdbId,
-        title: imdbId.toUpperCase(),
-        originalTitle: imdbId.toUpperCase(),
-        year: '',
-        duration: 'N/A',
-        rating: 'N/A',
-        match: 100,
-        quality: 'HD',
-        maturity: 'NR',
-        genres: ['Movie'],
-        description: 'Opened by IMDb ID.',
-        poster: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=70',
-        backdrop: 'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=70',
-        cast: '',
-        director: '',
-        trailer: null,
-        raw: { id: imdbId }
-      };
-    }
-    handlePlay(movie);
   };
 
   const handleSearch = (val) => {
@@ -1307,58 +1268,6 @@ function App() {
       <MovieRow id="adventure" title="Adventure" subtitle="Big journeys, bigger stories" movies={(genreBuckets['Adventure'] || []).slice(0, 18)} onOpen={handleOpen} />
 
       <Genres genres={GENRES} onSelect={handleGenreSelect} />
-
-      <section className="section" id="play-any">
-        <div className="container">
-          <div className="section-header">
-            <div>
-              <h2 className="section-title">Play Any Movie</h2>
-              <p className="section-sub">Search by title above, or paste an IMDb ID to open a title directly.</p>
-            </div>
-          </div>
-          <div className="id-lookup">
-            <input
-              className="id-lookup-input"
-              type="text"
-              value={idLookup}
-              onChange={(e) => setIdLookup(e.target.value)}
-              placeholder="IMDb ID (e.g. tt0133093)"
-              aria-label="IMDb ID"
-            />
-            <button className="btn btn-primary" onClick={handlePlayById}>Play by ID</button>
-          </div>
-          <p className="id-lookup-note">Seenema can search many titles, but no website can guarantee every movie is available to play. If a title is missing from browse results, try search or paste its IMDb ID.</p>
-        </div>
-      </section>
-
-      <section className="section" id="library">
-        <div className="container">
-          <div className="section-header">
-            <div>
-              <h2 className="section-title">Movie Library</h2>
-              <p className="section-sub">{loading ? 'Loading titles...' : `A big collection to explore (${libraryMovies.length} titles)`}</p>
-            </div>
-          </div>
-          {libraryMovies.length > 0 ? (
-            <>
-              <div className="movie-grid">
-                {libraryMovies.slice(0, libraryCount).map((m) => (
-                  <MovieCard key={`lib-${m.id}`} movie={m} onOpen={handleOpen} />
-                ))}
-              </div>
-              {libraryCount < libraryMovies.length && (
-                <div style={{display:'flex', justifyContent:'center', marginTop: 28}}>
-                  <button className="btn btn-ghost" onClick={() => setLibraryCount(c => Math.min(c + 60, libraryMovies.length))}>
-                    Show more movies
-                  </button>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="empty-state"><h3>{loading ? 'Loading library...' : 'No titles available'}</h3><p>{loading ? 'Please wait.' : 'Try refreshing the page.'}</p></div>
-          )}
-        </div>
-      </section>
 
       {selectedMovie && (
         <MovieModal
