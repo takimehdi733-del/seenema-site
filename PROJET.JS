@@ -881,7 +881,6 @@ function App() {
   const [notice, setNotice] = useState(null);
   const [myList, setMyList] = useState(() => loadStoredList(MY_LIST_KEY));
   const [continueWatching, setContinueWatching] = useState(() => loadStoredList(CONTINUE_KEY));
-  const [libraryCount, setLibraryCount] = useState(60);
 
   useEffect(() => {
     let cancelled = false;
@@ -983,10 +982,6 @@ function App() {
   const topRated = useMemo(() => {
     return [...top250].sort((a,b) => (Number(b.rating) || 0) - (Number(a.rating) || 0)).slice(0, 24);
   }, [top250]);
-  const libraryMovies = useMemo(() => {
-    return [...allMovies].sort((a,b) => (Number(b.rating) || 0) - (Number(a.rating) || 0) || (Number(b.year)||0)-(Number(a.year)||0));
-  }, [allMovies]);
-
   const featuredPick = useMemo(() => {
     const pool = (top250.length ? top250 : allMovies).filter(m => m && (m.backdrop || m.poster));
     if (!pool.length) return allMovies[0];
@@ -1161,7 +1156,7 @@ function App() {
                 <button
                   key={f}
                   className={`pill ${activeFilter === f ? 'active' : ''}`}
-                  onClick={() => { setActiveFilter(f); setLibraryCount(60); }}
+                  onClick={() => { setActiveFilter(f); }}
                 >
                   {f}
                 </button>
