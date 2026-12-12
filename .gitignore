@@ -1,0 +1,18 @@
+# Environment / secrets
+.env
+.env.local
+.env.production
+config.local.js
+
+# Cloudflare tunnel credentials
+docker/cloudflared/credentials/*.json
+docker/cloudflared/config.yml
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs
+*.log
