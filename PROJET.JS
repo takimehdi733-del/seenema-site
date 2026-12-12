@@ -968,7 +968,7 @@ function App() {
       return merged.slice(0, 40);
     }
 
-    return list.slice(0, 40);
+    return shuffleArray(list).slice(0, 40);
   }, [query, activeFilter, browseSource, searchResults]);
 
   const trending = useMemo(() => shuffleArray(popular).slice(0, 18), [popular]);
@@ -976,16 +976,12 @@ function App() {
     const pool = boxOffice.length ? boxOffice : popular;
     return shuffleArray(pool).slice(0, 18);
   }, [boxOffice, popular]);
-  const newReleases = useMemo(() => {
-    return shuffleArray([...allMovies].sort((a,b) => (Number(b.year) || 0) - (Number(a.year) || 0) || (Number(b.rating)||0)-(Number(a.rating)||0)).slice(0, 40)).slice(0, 24);
-  }, [allMovies]);
-  const topRated = useMemo(() => {
-    return [...top250].sort((a,b) => (Number(b.rating) || 0) - (Number(a.rating) || 0)).slice(0, 24);
-  }, [top250]);
+  const newReleases = useMemo(() => shuffleArray(allMovies).slice(0, 24), [allMovies]);
+  const topRated = useMemo(() => shuffleArray(top250.length ? top250 : allMovies).slice(0, 24), [top250, allMovies]);
   const featuredPick = useMemo(() => {
-    const pool = (top250.length ? top250 : allMovies).filter(m => m && (m.backdrop || m.poster));
+    const pool = (allMovies.length ? allMovies : top250).filter(m => m && (m.backdrop || m.poster));
     if (!pool.length) return allMovies[0];
-    return pool[Math.floor(Math.random() * Math.min(pool.length, 20))] || pool[0];
+    return pool[Math.floor(Math.random() * pool.length)];
   }, [top250, allMovies]);
 
   const showNotice = (msg) => {
@@ -1248,21 +1244,21 @@ function App() {
 
       <MovieRow id="trending" title="Trending Now" subtitle="What everyone is watching right now" movies={trending} onOpen={handleOpen} badgeFor={(m, i) => i < 3 ? 'TOP 10' : null} />
       <MovieRow id="box-office" title="Box Office Hits" subtitle="Big titles people are watching" movies={boxOfficePicks} onOpen={handleOpen} />
-      <MovieRow id="action" title="Action" subtitle="High-energy picks" movies={(genreBuckets['Action'] || []).slice(0, 18)} onOpen={handleOpen} />
-      <MovieRow id="comedy" title="Comedy" subtitle="Laugh-out-loud favorites" movies={(genreBuckets['Comedy'] || []).slice(0, 18)} onOpen={handleOpen} />
+      <MovieRow id="action" title="Action" subtitle="High-energy picks" movies={shuffleArray(genreBuckets['Action'] || []).slice(0, 18)} onOpen={handleOpen} />
+      <MovieRow id="comedy" title="Comedy" subtitle="Laugh-out-loud favorites" movies={shuffleArray(genreBuckets['Comedy'] || []).slice(0, 18)} onOpen={handleOpen} />
 
       <FeaturedBanner movie={featuredPick} onPlay={handlePlay} onMore={handleOpen} onToggleList={toggleMyList} isInList={isInList} />
 
       <MovieRow id="new" title="New Releases" subtitle="Fresh picks, just added" movies={newReleases} onOpen={handleOpen} badgeFor={(m) => Number(m.year) >= 2024 ? 'NEW' : null} />
       <MovieRow id="top-rated" title="Top Rated" subtitle="Critically acclaimed favorites" movies={topRated} onOpen={handleOpen} />
-      <MovieRow id="drama" title="Drama" subtitle="Powerful stories" movies={(genreBuckets['Drama'] || []).slice(0, 18)} onOpen={handleOpen} />
-      <MovieRow id="thriller" title="Thriller" subtitle="Edge-of-your-seat picks" movies={(genreBuckets['Thriller'] || []).slice(0, 18)} onOpen={handleOpen} />
-      <MovieRow id="scifi" title="Sci-Fi" subtitle="Beyond the ordinary" movies={(genreBuckets['Sci-Fi'] || []).slice(0, 18)} onOpen={handleOpen} />
-      <MovieRow id="horror" title="Horror" subtitle="Dark and chilling" movies={(genreBuckets['Horror'] || []).slice(0, 18)} onOpen={handleOpen} />
-      <MovieRow id="romance" title="Romance" subtitle="Stories to fall for" movies={(genreBuckets['Romance'] || []).slice(0, 18)} onOpen={handleOpen} />
-      <MovieRow id="animation" title="Animation" subtitle="For every age" movies={(genreBuckets['Animation'] || []).slice(0, 18)} onOpen={handleOpen} />
-      <MovieRow id="crime" title="Crime" subtitle="Gritty and gripping" movies={(genreBuckets['Crime'] || []).slice(0, 18)} onOpen={handleOpen} />
-      <MovieRow id="adventure" title="Adventure" subtitle="Big journeys, bigger stories" movies={(genreBuckets['Adventure'] || []).slice(0, 18)} onOpen={handleOpen} />
+      <MovieRow id="drama" title="Drama" subtitle="Powerful stories" movies={shuffleArray(genreBuckets['Drama'] || []).slice(0, 18)} onOpen={handleOpen} />
+      <MovieRow id="thriller" title="Thriller" subtitle="Edge-of-your-seat picks" movies={shuffleArray(genreBuckets['Thriller'] || []).slice(0, 18)} onOpen={handleOpen} />
+      <MovieRow id="scifi" title="Sci-Fi" subtitle="Beyond the ordinary" movies={shuffleArray(genreBuckets['Sci-Fi'] || []).slice(0, 18)} onOpen={handleOpen} />
+      <MovieRow id="horror" title="Horror" subtitle="Dark and chilling" movies={shuffleArray(genreBuckets['Horror'] || []).slice(0, 18)} onOpen={handleOpen} />
+      <MovieRow id="romance" title="Romance" subtitle="Stories to fall for" movies={shuffleArray(genreBuckets['Romance'] || []).slice(0, 18)} onOpen={handleOpen} />
+      <MovieRow id="animation" title="Animation" subtitle="For every age" movies={shuffleArray(genreBuckets['Animation'] || []).slice(0, 18)} onOpen={handleOpen} />
+      <MovieRow id="crime" title="Crime" subtitle="Gritty and gripping" movies={shuffleArray(genreBuckets['Crime'] || []).slice(0, 18)} onOpen={handleOpen} />
+      <MovieRow id="adventure" title="Adventure" subtitle="Big journeys, bigger stories" movies={shuffleArray(genreBuckets['Adventure'] || []).slice(0, 18)} onOpen={handleOpen} />
 
       <Genres genres={GENRES} onSelect={handleGenreSelect} />
 
