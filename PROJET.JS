@@ -411,7 +411,7 @@ function Navbar({ onSearch, searchValue, onNavigate, activeSection }) {
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div className="container nav-inner">
         <a className="brand" href="#home" onClick={(e) => handleNav(e, 'home')}>
-          <img src="logo.png" alt="Seenema logo" className="brand-logo-img" />
+          <img src="seenema-logo.png?v=2" alt="Seenema logo" className="brand-logo-img" />
         </a>
 
         <nav className="nav-links" aria-label="Primary">

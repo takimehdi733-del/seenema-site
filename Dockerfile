@@ -16,7 +16,7 @@ COPY index.html /usr/share/nginx/html/index.html
 COPY PROJET.HTML /usr/share/nginx/html/PROJET.HTML
 COPY PROJET.JS /usr/share/nginx/html/PROJET.JS
 COPY style.css /usr/share/nginx/html/style.css
-COPY logo.png /usr/share/nginx/html/logo.png
+COPY seenema-logo.png /usr/share/nginx/html/seenema-logo.png
 
 # Basic healthcheck
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
