@@ -152,14 +152,14 @@ ul{ list-style:none; padding:0; margin:0; }
   text-transform: uppercase;
 }
 .brand-logo-img{
-  width: 64px;
-  height: 40px;
+  height: 42px;
+  width: auto;
+  max-width: 170px;
   object-fit: contain;
-  border-radius: 6px;
+  border-radius: 0;
   display:block;
   background: transparent;
 }
-.brand-name span{ color: var(--accent); }
 .brand-mark{
   width: 36px; height: 36px;
   background: var(--accent);
@@ -941,7 +941,7 @@ ul{ list-style:none; padding:0; margin:0; }
   .footer-bottom{ flex-direction: column; align-items: flex-start; }
   .nav-actions .avatar{ display:none; }
   .search-field{ width: min(190px, 54vw); height: 42px; }
-  .brand-logo-img{ width: 56px; height: 34px; }
+  .brand-logo-img{ max-width: 130px; height: 34px; }
 }
 
 /* ========== Player Modal (NexStream) ========== */

@@ -412,7 +412,6 @@ function Navbar({ onSearch, searchValue, onNavigate, activeSection }) {
       <div className="container nav-inner">
         <a className="brand" href="#home" onClick={(e) => handleNav(e, 'home')}>
           <img src="logo.png" alt="Seenema logo" className="brand-logo-img" />
-          <span className="brand-name">Seen<span>ema</span></span>
         </a>
 
         <nav className="nav-links" aria-label="Primary">
